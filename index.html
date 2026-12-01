@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b18">
+    <title>TicTacToe AI - Ultimate Game</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<!-- Animated background -->
+<div class="animated-background">
+    <div class="gradient-orb orb-one"></div>
+    <div class="gradient-orb orb-two"></div>
+    <div class="gradient-orb orb-three"></div>
+
+    <div class="floating-symbol symbol-one">X</div>
+    <div class="floating-symbol symbol-two">O</div>
+    <div class="floating-symbol symbol-three">X</div>
+    <div class="floating-symbol symbol-four">O</div>
+    <div class="floating-symbol symbol-five">X</div>
+
+    <div class="particles" id="particles"></div>
+</div>
+
+<!-- START SCREEN -->
+<section id="startScreen" class="screen start-screen">
+
+    <div class="start-content">
+
+        <div class="brand">
+            <span class="brand-icon">✕</span>
+            <span>TIC<span>TAC</span>TOE AI</span>
+        </div>
+
+        <div class="hero-badge">✦ THE ULTIMATE AI CHALLENGE</div>
+
+        <h1>Think. Play.<br><span>Conquer.</span></h1>
+
+        <p class="hero-description">
+            Challenge artificial intelligence.
+            Outsmart every move. Become the champion.
+        </p>
+
+        <div class="preview-board">
+            <div class="preview-cell x">X</div>
+            <div class="preview-cell"></div>
+            <div class="preview-cell o">O</div>
+            <div class="preview-cell"></div>
+            <div class="preview-cell x">X</div>
+            <div class="preview-cell"></div>
+            <div class="preview-cell o">O</div>
+            <div class="preview-cell"></div>
+            <div class="preview-cell x">X</div>
+        </div>
+
+        <div class="setup-card">
+
+            <label for="playerName">YOUR PLAYER NAME</label>
+
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Enter your name"
+                maxlength="16"
+                value="Player 1"
+            >
+
+            <label for="startDifficulty">SELECT AI DIFFICULTY</label>
+
+            <select id="startDifficulty">
+                <option value="easy">Easy - Beginner</option>
+                <option value="medium">Medium - Challenger</option>
+                <option value="hard" selected>Impossible - Expert</option>
+            </select>
+
+            <button id="playButton" class="primary-btn">
+                PLAY GAME
+            </button>
+
+            <p class="setup-note">No installation. Just play and enjoy.</p>
+
+        </div>
+
+        <div class="start-footer">
+            POWERED BY ARTIFICIAL INTELLIGENCE ✦
+        </div>
+
+    </div>
+</section>
+
+
+<!-- GAME SCREEN -->
+<section id="gameScreen" class="screen game-screen hidden">
+
+    <div class="game-container">
+
+        <header class="game-header">
+
+            <div class="brand small-brand">
+                <span class="brand-icon">✕</span>
+                <span>TIC<span>TAC</span>TOE AI</span>
+            </div>
+
+            <div class="header-actions">
+                <button id="soundButton" class="icon-btn" title="Toggle sound">
+                    🔊
+                </button>
+
+                <button id="historyButton" class="icon-btn">
+                    ☷ History
+                </button>
+
+                <button id="exitButton" class="icon-btn">
+                    ✕ Exit
+                </button>
+            </div>
+
+        </header>
+
+
+        <div class="game-heading">
+            <div class="hero-badge">✦ AI BATTLE ARENA</div>
+            <h1>Game <span>On!</span></h1>
+            <p>One board. Two minds. One winner.</p>
+        </div>
+
+
+        <!-- SCOREBOARD -->
+        <div class="scoreboard">
+
+            <div class="score-card player-score">
+                <div class="score-avatar">X</div>
+                <div class="score-details">
+                    <p id="displayPlayerName">Player 1</p>
+                    <h2 id="playerScore">0</h2>
+                    <span>YOU</span>
+                </div>
+            </div>
+
+            <div class="score-card draw-score">
+                <div class="score-details">
+                    <p>DRAWS</p>
+                    <h2 id="drawScore">0</h2>
+                </div>
+            </div>
+
+            <div class="score-card ai-score">
+                <div class="score-avatar">O</div>
+                <div class="score-details">
+                    <p>AI BOT</p>
+                    <h2 id="aiScore">0</h2>
+                    <span>COMPUTER</span>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- GAME BOARD -->
+        <div class="game-panel">
+
+            <div class="game-top">
+
+                <div class="turn-info">
+                    <span class="status-dot"></span>
+                    <span id="status">Your turn</span>
+                </div>
+
+                <div class="difficulty-display">
+                    <span>AI LEVEL</span>
+                    <strong id="difficultyLabel">IMPOSSIBLE</strong>
+                </div>
+
+            </div>
+
+
+            <div class="board" id="board">
+
+                <button class="cell" data-index="0"></button>
+                <button class="cell" data-index="1"></button>
+                <button class="cell" data-index="2"></button>
+
+                <button class="cell" data-index="3"></button>
+                <button class="cell" data-index="4"></button>
+                <button class="cell" data-index="5"></button>
+
+                <button class="cell" data-index="6"></button>
+                <button class="cell" data-index="7"></button>
+                <button class="cell" data-index="8"></button>
+
+            </div>
+
+
+            <!-- AI THINKING ANIMATION -->
+            <div id="thinkingIndicator" class="thinking hidden">
+
+                <div class="thinking-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <span>AI is analyzing possible moves...</span>
+
+            </div>
+
+
+            <!-- RESULT -->
+            <div id="result" class="result hidden">
+
+                <div id="resultIcon" class="result-icon">🏆</div>
+
+                <h2 id="resultTitle">You Won!</h2>
+
+                <p id="resultText">Amazing performance!</p>
+
+            </div>
+
+
+            <div class="game-actions">
+
+                <button id="rematchButton" class="primary-btn">
+                    ↻ PLAY AGAIN
+                </button>
+
+                <button id="newMatchButton" class="secondary-btn">
+                    NEW MATCH
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- GAME HISTORY -->
+        <section class="history-panel" id="historyPanel">
+
+            <div class="history-heading">
+                <div>
+                    <h2>Match History</h2>
+                    <p>Your recent battles</p>
+                </div>
+
+                <button id="clearHistoryButton" class="clear-history-btn">
+                    <span>🗑️</span> Clear History
+                </button>
+            </div>
+
+            <div id="historyList" class="history-list">
+                <div class="empty-history">
+                    No matches played yet. Start your first battle!
+                </div>
+            </div>
+
+        </section>
+
+
+        <footer class="game-footer">
+            DESIGNED FOR STRATEGY LOVERS
+            <span>✦</span>
+            POWERED BY MINIMAX AI
+        </footer>
+
+    </div>
+</section>
+
+
+<script src="script.js"></script>
+</body>
+</html>
